@@ -1,0 +1,9 @@
+# Connect quotation sharing
+
+Staff export the current quote from Easy Quote, sign into the organisation's quotation portal at /api/connect-quotes, select the exported file and enter the recipient's object ID from the resource tenant. Guest users have an object ID in that tenant. Check the ID against the intended account before publishing. The export contains customer information. Each publication creates an independent, read-only snapshot. Share its URL with the recipient. The publisher and assigned recipient can print the protected page.
+
+## Service configuration
+
+Use a dedicated Azure Functions deployment for the quotation endpoint. Include only the quotes function registration and its sharing module in that deployment. Configure App Service Authentication with single-tenant Microsoft Entra ID, require authentication on every request, use the Microsoft sign-in redirect for unauthenticated browsers and restrict token audiences to this application. Keep the function reachable exclusively through the App Service authentication layer. That layer supplies the trusted client-principal header. Configure user/group app roles Quote.Staff, Quote.Customer and Quote.Partner and assign them to the appropriate individuals or groups. Require assignment for the enterprise application.
+
+Set QUOTE_TENANT_ID to the tenant GUID and QUOTE_PORTAL_ORIGIN to the exact HTTPS portal origin without a trailing slash. Provision a private Azure table named ConnectQuotes and supply QUOTE_STORAGE_CONNECTION_STRING through a Key Vault reference. The handler also checks the platform authentication setting WEBSITE_AUTH_ENABLED. Limit the request body at ingress to 64 KiB. Give staff the deployed portal URL. Test sign-in with assigned staff, guest partner and customer identities before rollout. To withdraw a publication, an authorised storage administrator can delete its row. Downloaded or printed copies remain with their holders.

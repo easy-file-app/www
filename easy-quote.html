@@ -648,6 +648,7 @@
         <div class="quote-actions-group">
           <button id="btnConvertInvoice" type="button" class="quote-button quote-button-primary">Convert to Invoice</button>
     <button id="saveDraft" class="quote-button quote-button-primary" type="button"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save draft</button>
+          <button id="exportForSharing" class="quote-button" type="button">Export for Connect sharing</button>
           <button id="printQuote" class="quote-button quote-button-success" type="button"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Print / Save PDF</button>
         </div>
       </div>
@@ -879,6 +880,16 @@
   });
 
   $("saveDraft").addEventListener("click", saveDraft);
+  $("exportForSharing").addEventListener("click", () => {
+    const file = new Blob([JSON.stringify(collectState())], {type:"application/json"});
+    const url = URL.createObjectURL(file);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "connect-quotation.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setSaveStatus("Exported locally. Upload this file in your organisation’s Connect quotation portal to publish it.");
+  });
   $("printQuote").addEventListener("click", () => window.print());
   $("resetQuote").addEventListener("click", resetQuote);
 
