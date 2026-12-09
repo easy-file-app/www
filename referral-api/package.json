@@ -6,7 +6,7 @@
   "main": "src/functions/*.js",
   "scripts": {
     "start": "func start",
-    "check": "node --check src/functions/referrals.js && node --check src/functions/storage.js && node --check src/functions/forms.js && node --check src/functions/logistics.js && node --check src/storage/core.js && node --check src/storage/oauth.js && node --check src/storage/providers.js && node --test test/referrals.test.js test/storage.test.js test/forms.test.js test/logistics.test.js"
+    "check": "node --check src/functions/referrals.js && node --check src/functions/storage.js && node --check src/functions/forms.js && node --check src/functions/logistics.js && node --check src/storage/core.js && node --check src/storage/oauth.js && node --check src/storage/providers.js && node --test test/referrals.test.js test/storage.test.js test/forms.test.js test/logistics.test.js test/quote-sharing.test.js"
   },
   "engines": {
     "node": ">=20"
