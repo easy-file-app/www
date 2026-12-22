@@ -10,10 +10,10 @@ const SYNC_SCRIPT = '<script defer src="scripts/sync-nav.js"></script>';
 const EXCLUDED_DIRECTORIES = new Set([".git", "node_modules", "partials", "brand"]);
 const FAVICON_MARKUP = [
   "  <!-- EASYFILE_FAVICONS -->",
-  '  <link rel="icon" href="logo-b.png" type="image/png">',
-  '  <link rel="icon" href="logo-b.png" type="image/png" media="(prefers-color-scheme: light)">',
-  '  <link rel="icon" href="logo-w.png" type="image/png" media="(prefers-color-scheme: dark)">',
-  '  <link rel="apple-touch-icon" href="logo-b.png">'
+  '  <link rel="icon" href="easyfile-app-light.png" type="image/png">',
+  '  <link rel="icon" href="easyfile-app-light.png" type="image/png" media="(prefers-color-scheme: light)">',
+  '  <link rel="icon" href="easyfile-app-dark.png" type="image/png" media="(prefers-color-scheme: dark)">',
+  '  <link rel="apple-touch-icon" href="easyfile-app-light.png">'
 ].join("\n");
 
 const ENCODING_FIXUPS = new Map([
