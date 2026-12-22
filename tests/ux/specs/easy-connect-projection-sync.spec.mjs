@@ -2,7 +2,9 @@ import { test, expect } from '@playwright/test';
 
 const SESSION_ID='projection-test-session';
 const TICKET='projection-test-ticket';
-const ADAPTER='http://adapter.test/api/easy-connect';
+// The mock must be HTTPS so the production HTTPS origin does not block it as mixed content.
+// Playwright fulfils these requests locally; no external adapter is contacted.
+const ADAPTER='https://adapter.test/api/easy-connect';
 
 function baseProjection(overrides={}) {
   return {
